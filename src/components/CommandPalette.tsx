@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Terminal, ArrowRight, LayoutDashboard, Network, ShieldAlert, Cpu } from 'lucide-react';
+import { Terminal, ArrowRight, LayoutDashboard, Network, ShieldAlert, Cpu, Crosshair, Trophy } from 'lucide-react';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -72,6 +72,20 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
             label="/jump environments" 
             desc="Manage isolated sandboxes"
             onClick={() => { onNavigate('Environments'); onClose(); }} 
+            isDefcon={isDefcon}
+          />
+          <CommandItem 
+            icon={<Crosshair size={14} />} 
+            label="/jump arsenal" 
+            desc="Payload generation and exploits"
+            onClick={() => { onNavigate('Arsenal'); onClose(); }} 
+            isDefcon={isDefcon}
+          />
+          <CommandItem 
+            icon={<Trophy size={14} />} 
+            label="/jump scoreboard" 
+            desc="Live CTF flag submissions"
+            onClick={() => { onNavigate('Scoreboard'); onClose(); }} 
             isDefcon={isDefcon}
           />
           <CommandItem 
