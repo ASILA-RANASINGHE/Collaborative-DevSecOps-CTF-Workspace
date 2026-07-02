@@ -25,14 +25,14 @@ const App: React.FC = () => {
   }, []);
 
   // Theme constants
-  const bgMain = isDefcon ? "bg-[#0a0000]" : "bg-[#050505]";
-  const bgSidebar = isDefcon ? "bg-[#0a0000]" : "bg-[#050505]";
-  const borderCol = isDefcon ? "border-rose-950" : "border-neutral-900";
-  const textAccent = isDefcon ? "text-rose-500" : "text-emerald-500";
-  const bgAccent = isDefcon ? "bg-rose-500/80" : "bg-emerald-500/80";
+  const bgMain = isDefcon ? "bg-[#0a0000]" : "bg-black";
+  const bgSidebar = isDefcon ? "bg-[#0a0000]" : "bg-[#020502]";
+  const borderCol = isDefcon ? "border-rose-950" : "border-green-900/40";
+  const textAccent = isDefcon ? "text-rose-500" : "text-green-500";
+  const bgAccent = isDefcon ? "bg-rose-500/80" : "bg-green-500/80";
 
   return (
-    <div className={`flex h-screen w-full ${bgMain} text-neutral-300 font-sans transition-colors duration-500`}>
+    <div className={`flex h-screen w-full ${bgMain} text-green-500 font-mono transition-colors duration-500`}>
       <CommandPalette 
         isOpen={isCommandPaletteOpen} 
         onClose={() => setIsCommandPaletteOpen(false)} 
@@ -58,24 +58,25 @@ const App: React.FC = () => {
       {/* Main Container */}
       <main className="flex-1 flex flex-col min-w-0">
         {/* Top Header - Almost invisible */}
-        <header className={`h-14 flex-shrink-0 flex items-center justify-between px-8 border-b ${borderCol} ${bgMain} z-10 transition-colors duration-500`}>
+        <header className={`h-14 flex-shrink-0 flex items-center justify-between px-8 border-b ${borderCol} ${bgMain} z-10 transition-colors duration-500 relative`}>
+          <div className="absolute inset-x-0 bottom-0 h-px bg-green-500/20 shadow-[0_0_10px_rgba(0,255,65,0.5)]"></div>
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-neutral-500 uppercase tracking-widest font-medium">Workspace</span>
-            <div className={`h-4 w-px ${isDefcon ? 'bg-rose-900/50' : 'bg-neutral-800'}`}></div>
-            <h1 className="text-sm font-medium text-neutral-200">System Core</h1>
-            <div className={`flex items-center gap-2 ml-4 px-2 py-1 rounded-sm ${isDefcon ? 'bg-rose-950/40' : 'bg-neutral-900/50'}`}>
-              <span className={`w-1.5 h-1.5 rounded-full ${bgAccent} animate-pulse`}></span>
-              <span className={`text-[10px] font-mono tracking-wider uppercase ${isDefcon ? 'text-rose-400' : 'text-neutral-500'}`}>
-                {isDefcon ? 'DEFCON 1' : 'Connected'}
+            <span className="font-mono text-xs text-green-700 uppercase tracking-widest font-bold">Workspace</span>
+            <div className={`h-4 w-px ${isDefcon ? 'bg-rose-900/50' : 'bg-green-900/50'}`}></div>
+            <h1 className="text-sm font-bold text-green-500 drop-shadow-[0_0_5px_rgba(0,255,65,0.8)]">SYSTEM CORE</h1>
+            <div className={`flex items-center gap-2 ml-4 px-2 py-1 rounded-sm ${isDefcon ? 'bg-rose-950/40' : 'bg-green-900/20 border border-green-900/50'}`}>
+              <span className={`w-1.5 h-1.5 rounded-full ${bgAccent} animate-pulse shadow-[0_0_8px_rgba(0,255,65,1)]`}></span>
+              <span className={`text-[10px] font-mono tracking-wider uppercase font-bold ${isDefcon ? 'text-rose-400' : 'text-green-500 drop-shadow-[0_0_2px_rgba(0,255,65,0.8)]'}`}>
+                {isDefcon ? 'DEFCON 1' : 'UPLINK ESTABLISHED'}
               </span>
             </div>
           </div>
           
           <div className="flex items-center gap-4">
-            <div className="hidden md:flex items-center gap-2 font-mono text-[10px] text-neutral-600 tracking-widest mr-4 border border-neutral-800 px-2 py-1 rounded-sm opacity-50">
+            <div className="hidden md:flex items-center gap-2 font-mono text-[10px] text-green-700 tracking-widest mr-4 border border-green-900/50 px-2 py-1 rounded-sm opacity-80">
               <span>Cmd+K</span>
             </div>
-            <button className={`w-7 h-7 flex items-center justify-center rounded-sm transition-colors border ${isDefcon ? 'bg-rose-950/20 text-rose-500 hover:text-rose-300 border-rose-900/50' : 'bg-neutral-900 text-neutral-400 hover:text-neutral-200 border-neutral-800'}`}>
+            <button className={`w-7 h-7 flex items-center justify-center rounded-sm transition-colors border ${isDefcon ? 'bg-rose-950/20 text-rose-500 hover:text-rose-300 border-rose-900/50' : 'bg-[#020502] text-green-600 hover:text-green-400 border-green-900/50 hover:bg-green-900/30 hover:shadow-[0_0_10px_rgba(0,255,65,0.2)]'}`}>
               <User size={14} strokeWidth={1.5} />
             </button>
           </div>
@@ -95,16 +96,16 @@ const App: React.FC = () => {
           ) : activeTab === 'Topography' ? (
             <NetworkTopographyView />
           ) : (
-            <div className="m-auto w-full max-w-2xl flex flex-col justify-center">
+            <div className="m-auto w-full max-w-2xl flex flex-col justify-center text-center">
               <div className="mb-12">
-                <div className="inline-flex mb-6 text-neutral-600">
-                  {activeTab === 'Settings' && <Settings size={32} strokeWidth={1} />}
+                <div className="inline-flex mb-6 text-green-800">
+                  {activeTab === 'Settings' && <Settings size={48} strokeWidth={1} className="drop-shadow-[0_0_15px_rgba(0,255,65,0.5)]" />}
                 </div>
-                <h2 className="text-3xl font-light text-neutral-100 tracking-tight mb-4">
-                  {activeTab} module
+                <h2 className="text-3xl font-bold text-green-500 tracking-widest mb-4 drop-shadow-[0_0_8px_rgba(0,255,65,0.5)]">
+                  [{activeTab.toUpperCase()}_MODULE_OFFLINE]
                 </h2>
-                <p className="text-neutral-500 text-sm max-w-lg leading-relaxed mb-10">
-                  This module is currently offline or uninitialized.
+                <p className="text-green-700 font-mono text-sm max-w-lg mx-auto leading-relaxed mb-10">
+                  &gt; Module initialization failed or access restricted. Awaiting elevated privileges.
                 </p>
               </div>
             </div>
@@ -119,11 +120,11 @@ const App: React.FC = () => {
 const NavItem: React.FC<{ icon: React.ReactNode; label: string; active?: boolean; onClick?: () => void; isDefcon?: boolean }> = ({ icon, label, active, onClick, isDefcon }) => {
   const activeClass = isDefcon 
     ? 'bg-rose-950/40 text-rose-500 shadow-[inset_2px_0_0_rgba(225,29,72,0.8)]' 
-    : 'bg-neutral-800 text-neutral-100';
+    : 'bg-green-900/30 text-green-400 shadow-[inset_2px_0_0_rgba(0,255,65,0.8),0_0_10px_rgba(0,255,65,0.1)] border border-green-500/20';
     
   const hoverClass = isDefcon
-    ? 'text-neutral-500 hover:text-rose-400 hover:bg-rose-950/20'
-    : 'text-neutral-500 hover:text-neutral-300 hover:bg-neutral-900/50';
+    ? 'text-rose-700 hover:text-rose-400 hover:bg-rose-950/20'
+    : 'text-green-800 hover:text-green-500 hover:bg-green-900/20';
 
   return (
     <button 
@@ -135,7 +136,7 @@ const NavItem: React.FC<{ icon: React.ReactNode; label: string; active?: boolean
     >
       {icon}
       {/* Tooltip for slim sidebar */}
-      <span className={`absolute left-10 py-1 px-2 text-xs rounded-sm opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-50 border font-medium transition-colors ${isDefcon ? 'bg-[#0a0000] text-rose-500 border-rose-900' : 'bg-neutral-800 text-neutral-200 border-neutral-700'}`}>
+      <span className={`absolute left-10 py-1 px-2 text-xs rounded-sm opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-50 border font-mono tracking-widest uppercase font-bold transition-colors ${isDefcon ? 'bg-[#0a0000] text-rose-500 border-rose-900 shadow-[0_0_10px_rgba(225,29,72,0.5)]' : 'bg-[#020502] text-green-500 border-green-900/80 shadow-[0_0_10px_rgba(0,255,65,0.3)]'}`}>
         {label}
       </span>
     </button>
