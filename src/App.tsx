@@ -1,18 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Terminal, Layers, Bot, Settings, User } from 'lucide-react';
+import { TerminalView } from './components/TerminalView';
 
 const App: React.FC = () => {
+  const [activeTab, setActiveTab] = useState('Terminal');
+
   return (
     <div className="flex h-screen w-full bg-[#050505] text-neutral-300 font-sans">
       {/* Sidebar - Ultra slim */}
       <aside className="w-14 flex-shrink-0 flex flex-col items-center py-6 border-r border-neutral-900 bg-[#050505] z-10">
         <div className="flex flex-col gap-6 w-full items-center">
-          <NavItem icon={<Terminal size={18} strokeWidth={1.5} />} label="Terminal" active />
-          <NavItem icon={<Layers size={18} strokeWidth={1.5} />} label="Environments" />
-          <NavItem icon={<Bot size={18} strokeWidth={1.5} />} label="RAG Assistant" />
+          <NavItem icon={<Terminal size={18} strokeWidth={1.5} />} label="Terminal" active={activeTab === 'Terminal'} onClick={() => setActiveTab('Terminal')} />
+          <NavItem icon={<Layers size={18} strokeWidth={1.5} />} label="Environments" active={activeTab === 'Environments'} onClick={() => setActiveTab('Environments')} />
+          <NavItem icon={<Bot size={18} strokeWidth={1.5} />} label="RAG Assistant" active={activeTab === 'RAG Assistant'} onClick={() => setActiveTab('RAG Assistant')} />
         </div>
         <div className="mt-auto flex flex-col gap-6 w-full items-center">
-          <NavItem icon={<Settings size={18} strokeWidth={1.5} />} label="Settings" />
+          <NavItem icon={<Settings size={18} strokeWidth={1.5} />} label="Settings" active={activeTab === 'Settings'} onClick={() => setActiveTab('Settings')} />
         </div>
       </aside>
 
@@ -38,38 +41,30 @@ const App: React.FC = () => {
         </header>
 
         {/* Main Content Area */}
-        <div className="flex-1 flex flex-col overflow-auto p-12 relative">
+        <div className="flex-1 flex flex-col overflow-hidden p-6 relative">
           
-          <div className="m-auto w-full max-w-2xl flex flex-col justify-center">
-            <div className="mb-12">
-              <div className="inline-flex mb-6 text-neutral-600">
-                <Terminal size={32} strokeWidth={1} />
-              </div>
-              <h2 className="text-3xl font-light text-neutral-100 tracking-tight mb-4">
-                DevSecOps & CTF Environment
-              </h2>
-              <p className="text-neutral-500 text-sm max-w-lg leading-relaxed mb-10">
-                A highly focused, minimalist workspace designed for rigorous security testing, 
-                collaborative vulnerability research, and continuous integration flows.
-              </p>
-              
-              <div className="grid grid-cols-2 gap-4">
-                <WelcomeCard 
-                  title="Initialize Terminal" 
-                  description="Access the secure isolated shell instance." 
-                  icon={<Terminal size={16} strokeWidth={1.5} />} 
-                />
-                <WelcomeCard 
-                  title="Environment Config" 
-                  description="Manage clusters and target infrastructures." 
-                  icon={<Layers size={16} strokeWidth={1.5} />} 
-                />
+          {activeTab === 'Terminal' ? (
+            <TerminalView />
+          ) : (
+            <div className="m-auto w-full max-w-2xl flex flex-col justify-center">
+              <div className="mb-12">
+                <div className="inline-flex mb-6 text-neutral-600">
+                  {activeTab === 'Environments' && <Layers size={32} strokeWidth={1} />}
+                  {activeTab === 'RAG Assistant' && <Bot size={32} strokeWidth={1} />}
+                  {activeTab === 'Settings' && <Settings size={32} strokeWidth={1} />}
+                </div>
+                <h2 className="text-3xl font-light text-neutral-100 tracking-tight mb-4">
+                  {activeTab} module
+                </h2>
+                <p className="text-neutral-500 text-sm max-w-lg leading-relaxed mb-10">
+                  This module is currently offline or uninitialized.
+                </p>
               </div>
             </div>
-          </div>
+          )}
           
           {/* Subtle bottom info */}
-          <div className="absolute bottom-6 left-12 font-mono text-[10px] text-neutral-600 tracking-widest uppercase">
+          <div className="absolute bottom-6 left-6 font-mono text-[10px] text-neutral-600 tracking-widest uppercase pointer-events-none">
             Build v1.0.0 — System Ready
           </div>
         </div>
@@ -78,9 +73,10 @@ const App: React.FC = () => {
   );
 }
 
-const NavItem: React.FC<{ icon: React.ReactNode; label: string; active?: boolean }> = ({ icon, label, active }) => {
+const NavItem: React.FC<{ icon: React.ReactNode; label: string; active?: boolean; onClick?: () => void }> = ({ icon, label, active, onClick }) => {
   return (
     <button 
+      onClick={onClick}
       className={`group relative flex items-center justify-center w-8 h-8 rounded-sm transition-all duration-200 ${
         active ? 'bg-neutral-800 text-neutral-100' : 'text-neutral-500 hover:text-neutral-300 hover:bg-neutral-900/50'
       }`}
@@ -95,16 +91,5 @@ const NavItem: React.FC<{ icon: React.ReactNode; label: string; active?: boolean
   );
 };
 
-const WelcomeCard: React.FC<{ title: string; description: string; icon: React.ReactNode }> = ({ title, description, icon }) => {
-  return (
-    <button className="text-left group p-5 border border-neutral-900 bg-neutral-950/30 hover:bg-neutral-900/40 rounded-sm transition-all duration-300 focus:outline-none focus:ring-1 focus:ring-neutral-700">
-      <div className="text-neutral-400 group-hover:text-neutral-200 transition-colors mb-4">
-        {icon}
-      </div>
-      <h3 className="text-sm font-medium text-neutral-300 mb-1.5">{title}</h3>
-      <p className="text-xs text-neutral-600 line-clamp-2 leading-relaxed">{description}</p>
-    </button>
-  );
-};
-
 export default App;
+
