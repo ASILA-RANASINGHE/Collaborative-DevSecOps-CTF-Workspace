@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Terminal, Layers, Bot, Settings, User } from 'lucide-react';
 import { TerminalView } from './components/TerminalView';
 import { EnvironmentsView } from './components/EnvironmentsView';
+import { RAGAssistantView } from './components/RAGAssistantView';
 
 const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState('Terminal');
@@ -48,11 +49,12 @@ const App: React.FC = () => {
             <TerminalView />
           ) : activeTab === 'Environments' ? (
             <EnvironmentsView />
+          ) : activeTab === 'RAG Assistant' ? (
+            <RAGAssistantView />
           ) : (
             <div className="m-auto w-full max-w-2xl flex flex-col justify-center">
               <div className="mb-12">
                 <div className="inline-flex mb-6 text-neutral-600">
-                  {activeTab === 'RAG Assistant' && <Bot size={32} strokeWidth={1} />}
                   {activeTab === 'Settings' && <Settings size={32} strokeWidth={1} />}
                 </div>
                 <h2 className="text-3xl font-light text-neutral-100 tracking-tight mb-4">
