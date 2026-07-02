@@ -6,6 +6,7 @@ import { RAGAssistantView } from './components/RAGAssistantView';
 import { OverwatchDashboard } from './components/OverwatchDashboard';
 import { NetworkTopographyView } from './components/NetworkTopographyView';
 import { CommandPalette } from './components/CommandPalette';
+import { SettingsView } from './components/SettingsView';
 
 const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState('Terminal');
@@ -95,12 +96,11 @@ const App: React.FC = () => {
             <OverwatchDashboard />
           ) : activeTab === 'Topography' ? (
             <NetworkTopographyView />
+          ) : activeTab === 'Settings' ? (
+            <SettingsView />
           ) : (
             <div className="m-auto w-full max-w-2xl flex flex-col justify-center text-center">
               <div className="mb-12">
-                <div className="inline-flex mb-6 text-green-800">
-                  {activeTab === 'Settings' && <Settings size={48} strokeWidth={1} className="drop-shadow-[0_0_15px_rgba(0,255,65,0.5)]" />}
-                </div>
                 <h2 className="text-3xl font-bold text-green-500 tracking-widest mb-4 drop-shadow-[0_0_8px_rgba(0,255,65,0.5)]">
                   [{activeTab.toUpperCase()}_MODULE_OFFLINE]
                 </h2>
