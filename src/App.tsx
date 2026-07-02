@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Terminal, Layers, Bot, Settings, User } from 'lucide-react';
+import { Terminal, Layers, Bot, Settings, User, Activity } from 'lucide-react';
 import { TerminalView } from './components/TerminalView';
 import { EnvironmentsView } from './components/EnvironmentsView';
 import { RAGAssistantView } from './components/RAGAssistantView';
+import { OverwatchDashboard } from './components/OverwatchDashboard';
 
 const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState('Terminal');
@@ -14,6 +15,7 @@ const App: React.FC = () => {
         <div className="flex flex-col gap-6 w-full items-center">
           <NavItem icon={<Terminal size={18} strokeWidth={1.5} />} label="Terminal" active={activeTab === 'Terminal'} onClick={() => setActiveTab('Terminal')} />
           <NavItem icon={<Layers size={18} strokeWidth={1.5} />} label="Environments" active={activeTab === 'Environments'} onClick={() => setActiveTab('Environments')} />
+          <NavItem icon={<Activity size={18} strokeWidth={1.5} />} label="Overwatch" active={activeTab === 'Overwatch'} onClick={() => setActiveTab('Overwatch')} />
           <NavItem icon={<Bot size={18} strokeWidth={1.5} />} label="RAG Assistant" active={activeTab === 'RAG Assistant'} onClick={() => setActiveTab('RAG Assistant')} />
         </div>
         <div className="mt-auto flex flex-col gap-6 w-full items-center">
@@ -51,6 +53,8 @@ const App: React.FC = () => {
             <EnvironmentsView />
           ) : activeTab === 'RAG Assistant' ? (
             <RAGAssistantView />
+          ) : activeTab === 'Overwatch' ? (
+            <OverwatchDashboard />
           ) : (
             <div className="m-auto w-full max-w-2xl flex flex-col justify-center">
               <div className="mb-12">
