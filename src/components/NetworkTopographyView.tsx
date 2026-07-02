@@ -1,7 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React from 'react';
 import { Search, Filter } from 'lucide-react';
 
-const INITIAL_NODES = [
+const nodes = [
   { id: 'gw-1', x: 150, y: 150, label: 'ENTRY-GATEWAY', status: 'normal' },
   { id: 'auth-1', x: 350, y: 150, label: 'AUTH-SERVICE', status: 'normal' },
   { id: 'api-1', x: 250, y: 300, label: 'API-CORE', status: 'high-traffic' },
@@ -13,7 +13,7 @@ const INITIAL_NODES = [
   { id: 'mon-1', x: 750, y: 300, label: 'TELEMETRY-NODE', status: 'normal' },
 ];
 
-const EDGES = [
+const edges = [
   { source: 'gw-1', target: 'auth-1' },
   { source: 'gw-1', target: 'api-1' },
   { source: 'auth-1', target: 'api-1' },
@@ -28,43 +28,13 @@ const EDGES = [
 ];
 
 export const NetworkTopographyView: React.FC = () => {
-  const [nodes, setNodes] = useState(INITIAL_NODES);
-  const [draggingNode, setDraggingNode] = useState<string | null>(null);
-  
-  const svgRef = useRef<SVGSVGElement>(null);
-
-  const handlePointerDown = (e: React.PointerEvent, id: string) => {
-    e.stopPropagation();
-    (e.target as Element).setPointerCapture(e.pointerId);
-    setDraggingNode(id);
-  };
-
-  const handlePointerMove = (e: React.PointerEvent) => {
-    if (!draggingNode || !svgRef.current) return;
-    
-    const svgRect = svgRef.current.getBoundingClientRect();
-    const x = e.clientX - svgRect.left;
-    const y = e.clientY - svgRect.top;
-
-    setNodes(prev => prev.map(node => 
-      node.id === draggingNode ? { ...node, x, y } : node
-    ));
-  };
-
-  const handlePointerUp = (e: React.PointerEvent) => {
-    if (draggingNode) {
-      (e.target as Element).releasePointerCapture(e.pointerId);
-      setDraggingNode(null);
-    }
-  };
-
   return (
     <div className="flex flex-col h-full w-full pt-4 font-mono">
       {/* Header */}
       <div className="flex items-end justify-between mb-4 pb-4 border-b border-green-900/50 shrink-0 mx-6">
         <div>
           <h2 className="text-xl font-bold text-green-500 tracking-widest drop-shadow-[0_0_5px_rgba(0,255,65,0.8)]">Network Topography</h2>
-          <p className="text-[10px] text-green-700 mt-1 uppercase tracking-widest font-bold">Architectural Blueprint Mapping (Interactive)</p>
+          <p className="text-[10px] text-green-700 mt-1 uppercase tracking-widest font-bold">Architectural Blueprint Mapping</p>
         </div>
         <div className="flex items-center gap-6">
           <button className="flex items-center gap-2 text-green-700 hover:text-green-400 transition-colors group">
@@ -90,15 +60,9 @@ export const NetworkTopographyView: React.FC = () => {
         </svg>
 
         {/* Nodes and Edges */}
-        <svg 
-          ref={svgRef}
-          className="absolute inset-0 w-full h-full touch-none"
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerLeave={handlePointerUp}
-        >
+        <svg className="absolute inset-0 w-full h-full">
           {/* Edges */}
-          {EDGES.map((edge, i) => {
+          {edges.map((edge, i) => {
             const source = nodes.find(n => n.id === edge.source);
             const target = nodes.find(n => n.id === edge.target);
             if (!source || !target) return null;
@@ -112,7 +76,7 @@ export const NetworkTopographyView: React.FC = () => {
                 stroke="#004400" 
                 strokeWidth="1" 
                 vectorEffect="non-scaling-stroke"
-                className="transition-colors duration-75"
+                className="transition-colors duration-1000"
               />
             );
           })}
@@ -121,7 +85,6 @@ export const NetworkTopographyView: React.FC = () => {
           {nodes.map(node => {
             const isCompromised = node.status === 'compromised';
             const isHighTraffic = node.status === 'high-traffic';
-            const isDragging = draggingNode === node.id;
             
             // Cyber-Noir hacking styling
             let strokeColor = '#00ff41'; // Standard hacker green
@@ -129,38 +92,34 @@ export const NetworkTopographyView: React.FC = () => {
             
             if (isCompromised) {
               strokeColor = '#e11d48'; // stark crimson
-              animationClass = isDragging ? '' : 'animate-[pulse_3s_cubic-bezier(0.4,0,0.6,1)_infinite]';
+              animationClass = 'animate-[pulse_3s_cubic-bezier(0.4,0,0.6,1)_infinite]';
             } else if (isHighTraffic) {
               strokeColor = '#f59e0b'; // amber
-              animationClass = isDragging ? '' : 'animate-[pulse_1.5s_cubic-bezier(0.4,0,0.6,1)_infinite]';
+              animationClass = 'animate-[pulse_1.5s_cubic-bezier(0.4,0,0.6,1)_infinite]';
             }
 
             return (
-              <g 
-                key={node.id} 
-                className={`cursor-move ${isDragging ? 'opacity-80 drop-shadow-[0_0_10px_rgba(0,255,65,0.8)]' : 'transition-all duration-75'}`}
-                onPointerDown={(e) => handlePointerDown(e, node.id)}
-              >
+              <g key={node.id} className="cursor-crosshair">
                 {/* Interaction hit area */}
-                <circle cx={node.x} cy={node.y} r="24" fill="transparent" />
+                <circle cx={node.x} cy={node.y} r="20" fill="transparent" />
                 
                 {/* Node Box */}
                 <rect 
-                  x={node.x - 4} 
-                  y={node.y - 4} 
-                  width="8" 
-                  height="8" 
+                  x={node.x - 3.5} 
+                  y={node.y - 3.5} 
+                  width="7" 
+                  height="7" 
                   fill="#000" 
                   stroke={strokeColor} 
-                  strokeWidth={isDragging ? "2" : "1"} 
+                  strokeWidth="1" 
                   className={animationClass}
                 />
                 
                 {/* Label */}
                 <text 
-                  x={node.x + 12} 
+                  x={node.x + 10} 
                   y={node.y + 3} 
-                  className={`font-mono text-[10px] uppercase tracking-widest transition-colors duration-300 font-bold pointer-events-none ${isDragging ? 'fill-green-400' : 'fill-green-700'}`}
+                  className="font-mono text-[9px] uppercase tracking-widest fill-green-700 transition-colors duration-300 font-bold"
                 >
                   {node.label}
                 </text>
@@ -180,7 +139,7 @@ export const NetworkTopographyView: React.FC = () => {
         </svg>
 
         {/* Legend */}
-        <div className="absolute bottom-6 left-6 flex flex-col gap-2.5 font-mono text-[9px] uppercase tracking-widest text-green-700 font-bold bg-[#001100]/80 p-3 border border-green-900/50 backdrop-blur-sm pointer-events-none">
+        <div className="absolute bottom-6 left-6 flex flex-col gap-2.5 font-mono text-[9px] uppercase tracking-widest text-green-700 font-bold bg-[#001100]/80 p-3 border border-green-900/50 backdrop-blur-sm">
           <div className="flex items-center gap-3">
             <div className="w-1.5 h-1.5 border border-[#00ff41] bg-black"></div>
             <span>Standard Node</span>

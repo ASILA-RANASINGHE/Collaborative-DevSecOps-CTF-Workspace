@@ -7,17 +7,11 @@ import { OverwatchDashboard } from './components/OverwatchDashboard';
 import { NetworkTopographyView } from './components/NetworkTopographyView';
 import { CommandPalette } from './components/CommandPalette';
 import { SettingsView } from './components/SettingsView';
-import { BootSequence } from './components/BootSequence';
-import { ThreatTicker } from './components/ThreatTicker';
-import { ArsenalView } from './components/ArsenalView';
-import { ScoreboardView } from './components/ScoreboardView';
-import { Crosshair, Trophy } from 'lucide-react';
 
 const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState('Terminal');
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [isDefcon, setIsDefcon] = useState(false);
-  const [isBooting, setIsBooting] = useState(true);
 
   // Command Palette listener
   useEffect(() => {
@@ -39,9 +33,7 @@ const App: React.FC = () => {
   const bgAccent = isDefcon ? "bg-rose-500/80" : "bg-green-500/80";
 
   return (
-    <div className={`flex h-screen w-full ${bgMain} text-green-500 font-mono transition-colors duration-500 relative overflow-hidden`}>
-      {isBooting && <BootSequence onComplete={() => setIsBooting(false)} />}
-      
+    <div className={`flex h-screen w-full ${bgMain} text-green-500 font-mono transition-colors duration-500`}>
       <CommandPalette 
         isOpen={isCommandPaletteOpen} 
         onClose={() => setIsCommandPaletteOpen(false)} 
@@ -55,8 +47,6 @@ const App: React.FC = () => {
         <div className="flex flex-col gap-6 w-full items-center">
           <NavItem icon={<Terminal size={18} strokeWidth={1.5} />} label="Terminal" active={activeTab === 'Terminal'} onClick={() => setActiveTab('Terminal')} isDefcon={isDefcon} />
           <NavItem icon={<Layers size={18} strokeWidth={1.5} />} label="Environments" active={activeTab === 'Environments'} onClick={() => setActiveTab('Environments')} isDefcon={isDefcon} />
-          <NavItem icon={<Crosshair size={18} strokeWidth={1.5} />} label="Arsenal" active={activeTab === 'Arsenal'} onClick={() => setActiveTab('Arsenal')} isDefcon={isDefcon} />
-          <NavItem icon={<Trophy size={18} strokeWidth={1.5} />} label="Scoreboard" active={activeTab === 'Scoreboard'} onClick={() => setActiveTab('Scoreboard')} isDefcon={isDefcon} />
           <NavItem icon={<Activity size={18} strokeWidth={1.5} />} label="Overwatch" active={activeTab === 'Overwatch'} onClick={() => setActiveTab('Overwatch')} isDefcon={isDefcon} />
           <NavItem icon={<Network size={18} strokeWidth={1.5} />} label="Topography" active={activeTab === 'Topography'} onClick={() => setActiveTab('Topography')} isDefcon={isDefcon} />
           <NavItem icon={<Bot size={18} strokeWidth={1.5} />} label="RAG Assistant" active={activeTab === 'RAG Assistant'} onClick={() => setActiveTab('RAG Assistant')} isDefcon={isDefcon} />
@@ -94,16 +84,12 @@ const App: React.FC = () => {
         </header>
 
         {/* Main Content Area */}
-        <div className={`flex-1 flex flex-col overflow-hidden p-6 relative transition-colors duration-500 pb-10 ${isDefcon ? 'shadow-[inset_0_0_100px_rgba(225,29,72,0.03)]' : ''}`}>
+        <div className={`flex-1 flex flex-col overflow-hidden p-6 relative transition-colors duration-500 ${isDefcon ? 'shadow-[inset_0_0_100px_rgba(225,29,72,0.03)]' : ''}`}>
           
           {activeTab === 'Terminal' ? (
             <TerminalView />
           ) : activeTab === 'Environments' ? (
             <EnvironmentsView />
-          ) : activeTab === 'Arsenal' ? (
-            <ArsenalView />
-          ) : activeTab === 'Scoreboard' ? (
-            <ScoreboardView />
           ) : activeTab === 'RAG Assistant' ? (
             <RAGAssistantView />
           ) : activeTab === 'Overwatch' ? (
@@ -126,8 +112,6 @@ const App: React.FC = () => {
           )}
           
         </div>
-        
-        <ThreatTicker />
       </main>
     </div>
   );
