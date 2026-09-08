@@ -29,7 +29,6 @@ const App: React.FC = () => {
   const bgMain = isDefcon ? "bg-[#0a0000]" : "bg-black";
   const bgSidebar = isDefcon ? "bg-[#0a0000]" : "bg-[#020502]";
   const borderCol = isDefcon ? "border-rose-950" : "border-green-900/40";
-  const textAccent = isDefcon ? "text-rose-500" : "text-green-500";
   const bgAccent = isDefcon ? "bg-rose-500/80" : "bg-green-500/80";
 
   return (
